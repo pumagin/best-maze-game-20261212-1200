@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern of the Sunken Vault — a maze game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage-panel">
+    <header id="title-bar">
+      <div>
+        <h1>Lantern of the Sunken Vault</h1>
+        <p id="level-name">Level 1 · The Drowned Steps</p>
+      </div>
+      <div id="seed-box">seed <span id="seed-label">—</span></div>
+    </header>
+    <div id="canvas-wrap">
+      <canvas id="game-canvas" width="900" height="620" aria-label="Maze game board"></canvas>
+      <div id="overlay" hidden>
+        <div id="overlay-card">
+          <h2 id="overlay-title">Paused</h2>
+          <p id="overlay-body"></p>
+          <div id="overlay-stats"></div>
+          <button id="overlay-button" type="button">Continue</button>
+        </div>
+      </div>
+      <div id="toast" hidden></div>
+    </div>
+    <footer id="controls-bar">
+      <span><kbd>WASD</kbd>/<kbd>←↑↓→</kbd> move</span>
+      <span><kbd>Click</kbd> a lit tile to walk there</span>
+      <span><kbd>C</kbd> compass</span>
+      <span><kbd>P</kbd> pause</span>
+      <span><kbd>R</kbd> restart level</span>
+      <span><kbd>M</kbd> sound</span>
+    </footer>
+  </section>
+
+  <aside id="side-panel">
+    <section id="hud" aria-label="Run status">
+      <div class="hud-cell"><span class="hud-label">Time</span><strong id="hud-time">0:00.0</strong><small id="hud-par">par 1:30</small></div>
+      <div class="hud-cell"><span class="hud-label">Steps</span><strong id="hud-steps">0</strong><small id="hud-best">best —</small></div>
+      <div class="hud-cell"><span class="hud-label">Score</span><strong id="hud-score">0</strong><small id="hud-gems">gems 0/0</small></div>
+      <div class="hud-cell"><span class="hud-label">Hearts</span><strong id="hud-hearts">♥♥♥</strong><small id="hud-keys">key: not yet</small></div>
+    </section>
+
+    <section id="map-panel">
+      <div id="map-head"><h2>Vault map</h2><span id="map-percent">0% charted</span></div>
+      <canvas id="minimap" width="300" height="220" aria-label="Explored map"></canvas>
+      <p id="objective">Find the brass key, then reach the golden exit.</p>
+    </section>
+
+    <section id="tools-panel">
+      <h2>Lantern tools</h2>
+      <ul id="tool-list">
+        <li><span class="tool-icon compass-icon">✦</span><div><strong>Compass</strong><small id="compass-state">press C — traces the true route</small></div></li>
+        <li><span class="tool-icon oil-icon">◉</span><div><strong>Lantern oil</strong><small id="oil-state">pick up flasks to widen your light</small></div></li>
+        <li><span class="tool-icon boot-icon">»</span><div><strong>Swift boots</strong><small id="boot-state">hidden in deeper levels</small></div></li>
+      </ul>
+      <div id="button-row">
+        <button id="pause-button" type="button">Pause</button>
+        <button id="restart-button" type="button">Restart</button>
+        <button id="sound-button" type="button">Sound on</button>
+        <button id="new-run-button" type="button">New run</button>
+      </div>
+    </section>
+
+    <section id="legend-panel">
+      <h2>Legend</h2>
+      <div class="legend-grid">
+        <span><i class="swatch exit-swatch"></i>golden exit</span>
+        <span><i class="swatch key-swatch"></i>brass key</span>
+        <span><i class="swatch gem-swatch"></i>gem +150</span>
+        <span><i class="swatch trap-swatch"></i>thorn trap +3s</span>
+        <span><i class="swatch wraith-swatch"></i>vault wraith</span>
+        <span><i class="swatch door-swatch"></i>locked gate</span>
+      </div>
+      <div id="touch-pad" aria-label="Touch controls">
+        <button data-dir="up" type="button">↑</button>
+        <button data-dir="left" type="button">←</button>
+        <button data-dir="down" type="button">↓</button>
+        <button data-dir="right" type="button">→</button>
+      </div>
+    </section>
+  </aside>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
